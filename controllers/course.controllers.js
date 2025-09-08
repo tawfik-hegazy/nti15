@@ -87,30 +87,28 @@ const deletedCourseById = async (req, res) => {
     });
   }
 };
-
 const updateCourseById = async (req, res) => {
   try {
+    if (req.file) {
+      req.body.image = req.file.filename;
+    }
+
     const course = await Course.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
     });
+
     if (!course) {
-      return res.status(404).json({
-        status: 'fail',
-        message: 'Course not found',
-      });
+      return res.status(404).json({ status: 'fail', message: 'Course not found' });
     }
-    res.status(200).json({
-      status: 'success',
-      data: {course},
-    });
+
+    res.status(200).json({ status: 'success', data: { course } });
   } catch (err) {
-    res.status(400).json({
-      status: 'fail',
-      message: err.message,
-    });
+    res.status(400).json({ status: 'fail', message: err.message });
   }
 };
+
+
 
 module.exports = {
   createCourse,

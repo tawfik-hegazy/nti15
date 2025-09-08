@@ -5,11 +5,11 @@ const { uploadCourse } = require('../middleware/upload.multer');
 
 router.route('/')
   .get(courseControllers.getAllCourses)
-  .post(uploadCourse.single('image'),courseControllers.createCourse);
+  .post(uploadCourse.single('image'), courseControllers.createCourse);
 
 router.route('/:id')
   .get(courseControllers.getCourseById)
-  .patch(courseControllers.updateCourseById)
+  .patch(uploadCourse.single('image'), courseControllers.updateCourseById)
   .delete(courseControllers.deletedCourseById);
 
 module.exports = router;
